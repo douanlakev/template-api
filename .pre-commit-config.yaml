@@ -1,0 +1,74 @@
+default_language_version:
+  python: python3.12
+
+fail_fast: true
+
+repos:
+  #####################################
+  # Git hygiene & basic safety         #
+  #####################################
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-docstring-first
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+
+  #####################################
+  # Ruff – Lint + Format (fast, strict)#
+  #####################################
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.11
+    hooks:
+      # Run the linter
+      - id: ruff-check
+        args:
+          - "--config=pyproject.toml"
+          - "--fix"
+
+      # Run the formatter
+      - id: ruff-format
+        args:
+          - "--config=pyproject.toml"
+
+  #####################################
+  # Mypy – Strict typing (blocking)
+  #####################################
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.8.0
+    hooks:
+      - id: mypy
+        args:
+          - "--config-file=pyproject.toml"
+
+
+  #####################################
+  # Pytest – Fast local feedback
+  #####################################
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest (unit tests)
+        entry: pytest
+        language: system
+        pass_filenames: false
+        args:
+          - "--maxfail=1"
+          - "--disable-warnings"
+          - "-q"
+
+  #####################################
+  # Commit message convention
+  #####################################
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v3.14.1
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
