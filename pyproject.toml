@@ -65,6 +65,7 @@ select = [
     "C4",   # flake8-comprehensions
     "N",    # pep8-naming
     "FAST", # Fastapi conventions
+    "PLR",  # Refactor
 ]
 
 ignore = [

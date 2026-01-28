@@ -5,7 +5,7 @@ fail_fast: true
 
 repos:
   #####################################
-  # Git hygiene & basic safety         #
+  # Git hygiene & basic safety         
   #####################################
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
@@ -22,7 +22,7 @@ repos:
         args: ["--maxkb=500"]
 
   #####################################
-  # Ruff – Lint + Format (fast, strict)#
+  # Ruff – Lint + Format (fast, strict)
   #####################################
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.14.11

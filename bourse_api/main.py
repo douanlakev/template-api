@@ -1,5 +1,11 @@
 """dfsd"""
 
+from fastapi import APIRouter
+
+a = APIRouter()
+
+d = APIRouter()
+
 a = (
     "55555555555555555555555555555555555555555555555555555555555"
     + "ddddd"
